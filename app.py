@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-# My Page starting settings 
+# Page settings (this must be the first Streamlit command)
 st.set_page_config(page_title="Software Projects Dashboard", layout="wide")
 
 # Small style changes: title size, sidebar colour and intro note.
@@ -42,7 +42,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# MY Project data
+# Project data
 data = {
     "Project Name": ["Linux Kernel", "Django", "React", "Kubernetes", "TensorFlow"],
     "Main Language": ["C", "Python", "JavaScript", "Go", "C++"],
@@ -57,7 +57,7 @@ data = {
 }
 projects = pd.DataFrame(data)
 
-# the filter sapplied to my sidebar 
+# Sidebar filter
 st.sidebar.header("Filter projects")
 languages = ["All"] + sorted(projects["Main Language"].unique().tolist())
 selected_language = st.sidebar.selectbox("Main Language", languages)
